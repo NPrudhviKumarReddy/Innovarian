@@ -65,7 +65,7 @@ const form=$('#brief')
 if(form){
  try{form.elements.idea.value=sessionStorage.getItem('project')||'';sessionStorage.removeItem('project')}catch{}
  const content=()=>form.elements.idea.value+'\n\n'+form.elements.who.value+'\n'+form.elements.email.value
- form.onsubmit=e=>{e.preventDefault();for(const el of [form.elements.who,form.elements.idea])el.value=el.value.trim();if(!form.reportValidity())return;location.href='mailto:info@innovarian.dev?subject=Project%20enquiry&body='+encodeURIComponent(content())}
+ form.onsubmit=e=>{e.preventDefault();window.sendInnovarian(form)}
  $('#download').onclick=()=>save(content())
 }
 if($('#portal')){
