@@ -1,0 +1,17 @@
+
+.release-skip{position:fixed;top:-100px;left:10px;z-index:1000;background:white;color:#102035;padding:12px;border:2px solid #076d65;border-radius:8px}
+.release-skip:focus{top:8px}
+.team .person{max-width:none;width:100%}
+#nav a[aria-current=page]{text-decoration:underline;text-underline-offset:5px}
+:where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid #168b7c;outline-offset:3px}
+.bizhero :focus-visible,.calcresult :focus-visible,.showcase :focus-visible,.hero :focus-visible{outline-color:#f9c55a}
+#brief button{margin:6px 8px 0 0}
+.bizsection .checks li,.sector p,.caseCard p,.panel p,.serviceDetail p,.stepcard p{font-size:1rem}
+.bizsection .techchips,#stage .mocknav b,#stage .photo strong,.bizhero h1,.intro h1{overflow-wrap:anywhere}
+.bizsection .biztags a{padding:6px 9px;min-height:30px}
+.stepcard summary,.faqList summary{min-height:30px}
+#stage .quick button,.switcher button,#examples button{min-height:36px}
+#stage .mocknav{gap:8px;flex-wrap:wrap}
+#stage .plot svg{width:100%;max-width:100%}
+@media(max-width:480px){.team .teamEnd{justify-content:flex-start}.team .bioPanel summary{min-height:48px}.bizactions .btn{min-height:44px}.filterbar input,.filterbar select{font-size:1rem}}
+@media(max-width:355px){.nav-inner,.row{gap:5px}header .brand img,.nav .brand img{width:120px}.nav-cta,.row .dark{padding-inline:8px;font-size:13px}.nav .menu-button{padding-inline:7px}}
