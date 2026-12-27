@@ -21,7 +21,7 @@
       }
       function receive(e){
         if(!trusted.test(e.origin)||e.data?.receipt!==receipt||e.data?.id!==data.id)return;
-        finish(e.data.code);
+        finish(e.data.code==='error'?'storage':e.data.code);
       }
       const timer=setTimeout(()=>finish('timeout'),45000);
       window.addEventListener('message',receive);
@@ -60,7 +60,9 @@
 
     }else{
       button.textContent='Send enquiry';
-      status.textContent=code==='invalid'?'Check your name, email and message, then try again.':code==='busy'?'We are receiving a lot of enquiries. Please try again later.':'We could not confirm receipt. Retry without changing your details, or contact info@innovarian.dev. Reference '+id.slice(0,10).toUpperCase()+'.';
+      status.textContent=code==='storage'?'We could not verify the save. Your details are still here. Please retry without changing them or email info@innovarian.dev. Reference '+id.slice(0,10).toUpperCase()+' (S3).':
+        code==='timeout'?'The confirmation timed out. Your enquiry may have arrived. Please retry without changing your details. Reference '+id.slice(0,10).toUpperCase()+' (T3).':
+        code==='invalid'?'Check your name, email and message, then try again.':code==='busy'?'We are receiving a lot of enquiries. Please try again later.':'We could not confirm receipt. Retry without changing your details, or contact info@innovarian.dev. Reference '+id.slice(0,10).toUpperCase()+'.';
     }
   };
 })();
